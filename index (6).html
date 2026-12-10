@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#14181a"><title>Four Elements — 4 стихії, 1 команда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181a;--panel:#1b2124;--text:#efe8da;--muted:#b4b0a4;--line:#ffffff24;--gold:#d8bd8f;
+--fire:#d4684c;--fire-d:#6e2a20;--water:#6fa6c2;--water-d:#1f4a63;--earth:#a2b27a;--earth-d:#3b4a2a;--air:#e4dccb;--air-d:#5c574b;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:Onest,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.65 var(--sans)}
+a{color:inherit}p{color:var(--muted);margin:0 0 1em;max-width:62ch}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0}
+h2{font-size:clamp(38px,6vw,68px);line-height:1.05;margin-bottom:24px}
+h3{font-size:32px;font-weight:500}
+.fire{--c:var(--fire);--d:var(--fire-d)}.water{--c:var(--water);--d:var(--water-d)}.earth{--c:var(--earth);--d:var(--earth-d)}.air{--c:var(--air);--d:var(--air-d)}
+
+header{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:14px}
+header b{font-family:var(--serif);font-size:22px;font-weight:500}
+nav a{text-decoration:none;margin-left:24px;color:var(--muted)}nav a:hover{color:var(--text)}
+
+.hero{padding:70px 0 0}
+h1{font-size:clamp(60px,13vw,176px);line-height:.85;letter-spacing:-.04em}
+.lead{font-family:var(--serif);font-size:clamp(22px,3vw,30px);line-height:1.35;color:var(--gold);max-width:30ch;margin:28px 0 0}
+.arches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;margin-top:56px}
+.arch{border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-bottom:0;border-radius:999px 999px 0 0;background:linear-gradient(to top,var(--d),transparent 92%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 10px 22px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.14s)}
+.arch:nth-child(1){height:clamp(210px,31vw,340px)}.arch:nth-child(2){height:clamp(260px,38vw,420px)}.arch:nth-child(3){height:clamp(235px,34vw,375px)}.arch:nth-child(4){height:clamp(190px,27vw,300px)}
+.arch svg{width:clamp(44px,7vw,84px);fill:none;stroke:var(--c);stroke-width:1.4;overflow:visible}
+.arch span{font-family:var(--serif);font-size:clamp(20px,2.6vw,30px);color:var(--c);margin-top:10px}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+
+.facts{display:flex;flex-wrap:wrap;gap:20px 28px;margin:0;padding:34px 0 0}
+.facts>div{position:relative;flex:1 1 230px;display:flex;gap:16px;align-items:flex-start;padding:18px 8px 6px 0;border-top:1px solid #ffffff30}
+.facts>div:before{content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;background:var(--gold)}
+.facts svg{flex:none;width:30px;height:30px;margin-top:2px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.facts dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}.facts dd{margin:0;font-size:19px;line-height:1.45}.facts .nw{white-space:nowrap}
+.facts a{display:inline-block;margin-top:6px;font-size:15px;color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:560px;padding:22px 0 30px}
+.count>div{text-align:center;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:14px;padding:16px 6px 12px;background:#ffffff05}
+.count strong{display:block;font:300 clamp(34px,5vw,54px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--gold)}.count small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;padding:6px 0 70px}
+.btn{display:inline-block;text-decoration:none;font:500 15px var(--sans);padding:14px 30px;border-radius:40px;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--gold);color:var(--ink)}.btn.solid{background:var(--gold);color:var(--ink)}.btn.solid:hover{background:var(--text)}
+button:disabled{opacity:.6;cursor:wait}
+
+section{padding:84px 0;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:5fr 6fr;gap:70px}
+
+.panels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.panel{background:linear-gradient(to bottom,var(--d),var(--panel) 62%);border-radius:140px 140px 10px 10px;padding:70px 22px 26px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.panel h3{color:var(--c)}.panel p{font-size:15px;margin:4px 0 14px}
+
+.chips{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:18px 0 6px}.chips i{flex:1;background:var(--k)}
+.panel .names{font-size:13px}
+.panel h4{font:500 14px var(--sans);color:var(--c);margin:20px 0 4px}
+.panel ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}.panel li{padding:3px 0}
+
+.agenda{list-style:none;margin:0;padding:0;counter-reset:s}
+.agenda li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
+.agenda li:first-child{border-top:1px solid var(--line)}
+.agenda li:before{content:counter(s);font:300 34px/1 var(--serif);color:var(--gold)}
+.agenda strong{font-weight:500;display:block}.agenda p{margin:2px 0 0;font-size:15px}
+
+.rules{margin:40px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.rules li{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:30px;padding:26px 0;border-top:1px solid var(--line)}
+.rules li:last-child{border-bottom:1px solid var(--line)}
+.rules h3{color:var(--gold)}.rules p{margin:0}
+.note{font-size:14px;color:var(--muted);margin-top:22px}
+
+.rsvp-form{display:grid;gap:20px;padding:30px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:18px;background:var(--panel)}
+.rsvp-form label,.rsvp-form legend{font-size:15px}
+.rsvp-form input:not([type=radio]),.rsvp-form select,.rsvp-form textarea{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #ffffff38;border-radius:8px;background:var(--ink);color:var(--text);font:inherit}
+.rsvp-form fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+.rsvp-form input[type=radio]{accent-color:var(--gold);margin-right:10px}
+.response{border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:12px;padding:20px;margin-top:20px}.response[hidden]{display:none}.response p{margin:6px 0 0}
+
+.closing{text-align:center}.closing p{margin:0 auto 28px}.closing h2{font-style:italic}
+footer{padding:0 0 34px;text-align:center;color:var(--muted);font-size:13px}
+
+.hero{position:relative}h1{position:relative;z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit{--o:clamp(28px,4.2vw,44px);position:absolute;right:0;top:14px;width:clamp(190px,33vw,350px);aspect-ratio:1}
+.orbit:before{content:"";position:absolute;inset:-9%;border:1px dotted #ffffff30;border-radius:50%;animation:spin 90s linear infinite reverse}
+.core{position:absolute;left:50%;top:50%;width:15%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff6e0 0,var(--gold) 30%,#d8bd8f00 70%);animation:pulse 4s ease-in-out infinite}
+.ring{position:absolute;left:50%;top:50%;width:var(--sz);aspect-ratio:1;translate:-50% -50%;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);border-radius:50%;animation:spin var(--sp) linear infinite var(--dir,normal)}
+.ring span{position:absolute;left:50%;top:0;width:var(--o);aspect-ratio:1;margin:calc(var(--o)/-2) 0 0 calc(var(--o)/-2);display:grid;place-items:center;border-radius:50%;background:var(--ink);border:1px solid var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent);animation:spin var(--sp) linear infinite var(--rdir,reverse)}
+.ring svg{width:58%;fill:none;stroke:var(--c);stroke-width:6;overflow:visible}
+.ring.sat:after{content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;margin:0 0 -3px -3px;border-radius:50%;background:var(--c);opacity:.7}
+@keyframes pulse{50%{transform:scale(1.3);opacity:.75}}
+.arch{position:relative;overflow:hidden}
+.fx{position:absolute;left:var(--x);bottom:var(--b);opacity:0;pointer-events:none}
+.fire .fx{width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);animation:ember var(--t) ease-in infinite var(--dl)}
+.water .fx{width:var(--s);height:var(--s);border:1px solid var(--c);border-radius:50%;animation:bubble var(--t) ease-in infinite var(--dl)}
+.earth .fx{width:var(--s);height:calc(var(--s)*1.7);background:var(--c);border-radius:0 100% 0 100%;bottom:auto;top:-12px;animation:leaf var(--t) linear infinite var(--dl)}
+.air .fx{width:var(--w);height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);animation:wisp var(--t) ease-in-out infinite var(--dl)}
+.water:after{content:"";position:absolute;left:50%;bottom:24px;width:20px;height:20px;margin-left:-10px;border:1px solid var(--c);border-radius:50%;animation:ripple 3.4s ease-out infinite}
+@keyframes ember{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),-260px) scale(.3)}}
+@keyframes bubble{0%{opacity:0;transform:translate(0,0)}20%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),-240px)}}
+@keyframes leaf{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),320px) rotate(400deg)}}
+@keyframes wisp{0%{opacity:0;transform:translateX(-40px)}30%{opacity:.8}100%{opacity:0;transform:translateX(130px)}}
+@keyframes ripple{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(8)}}
+.fire svg{transform-origin:50% 100%;animation:flicker 1.7s ease-in-out infinite}.water svg{animation:bob 4s ease-in-out infinite}.earth svg{transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}.air svg{animation:drift 5s ease-in-out infinite}
+@keyframes flicker{50%{transform:scaleY(1.07) skewX(2deg)}}@keyframes bob{50%{transform:translateY(-9px)}}@keyframes sway{50%{transform:rotate(-4deg)}}@keyframes drift{50%{transform:translateX(9px)}}
+.panel{transition:transform .35s,box-shadow .35s}.panel:hover{transform:translateY(-6px);box-shadow:0 20px 44px -20px var(--c)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 10% 8%,var(--g1),transparent 45%),radial-gradient(ellipse at 95% 45%,var(--g2),transparent 50%)}
+.hero{padding:56px 0 0;text-align:center}.hero p{margin-left:auto;margin-right:auto}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.orbit{position:relative;right:auto;top:auto;margin:0 auto 30px;width:clamp(170px,22vw,230px)}
+h1{font-size:clamp(58px,13.5vw,172px);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;font-weight:500;margin:22px 0 18px}
+h1 span{display:block;font-style:italic;background:linear-gradient(100deg,#efdcb7,#c4a371);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .06em}
+.facts{justify-content:center;max-width:920px;margin:46px auto 0}
+.facts>div{flex:0 1 270px;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:22px 8px 6px}
+.facts>div:before{left:50%;margin-left:-22px}.facts svg{margin-top:0}
+.count-title{margin:36px 0 12px}.count{margin:0 auto;padding:6px 0 28px}
+.cta{justify-content:center}.arches{margin-top:0}
+.signs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 6px}
+.signs span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;color:var(--text)}
+.signs svg{width:46px;height:42px;color:var(--c);overflow:visible}
+@property --g1{syntax:'<color>';inherits:true;initial-value:#55302455}
+@property --g2{syntax:'<color>';inherits:true;initial-value:#24505b40}
+body{--g1:#55302455;--g2:#24505b40;transition:--g1 1.4s ease,--g2 1.4s ease}
+body[data-el=fire]{--g1:#8f2f2a77;--g2:#55302440}body[data-el=water]{--g1:#1f4a6377;--g2:#2f8a9a38}body[data-el=earth]{--g1:#3b4a2a88;--g2:#65734e38}body[data-el=air]{--g1:#5c574b77;--g2:#a9c4d63a}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.spot{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle 280px at var(--mx,50%) var(--my,30%),#d8bd8f1c,transparent)}
+::selection{background:var(--gold);color:var(--ink)}html{scrollbar-color:#6b5d44 var(--ink);scroll-padding-top:72px}
+header{position:sticky;top:0;z-index:20;margin:0 -28px;padding:14px 28px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--ink) 68%,transparent)}
+nav a{position:relative;padding-bottom:4px;transition:color .3s}nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s}nav a.on{color:var(--gold)}nav a.on:after{transform:scaleX(1)}
+.tk{animation:tick .45s cubic-bezier(.2,.8,.2,1)}@keyframes tick{from{opacity:0;transform:translateY(-.4em)}}
+.picker{grid-template-columns:repeat(4,1fr);gap:10px}.picker legend{margin-bottom:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border:1px solid #ffffff2e;border-radius:14px;font-size:14px;cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s}
+.tile input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.tile svg{width:32px;height:36px;fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tile:has(input:checked){border-color:var(--c);background:linear-gradient(to top,var(--d),transparent);box-shadow:0 0 24px -6px var(--c)}
+.tile:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.tile.none{grid-column:1/-1;flex-direction:row;justify-content:center;padding:11px;--c:var(--gold);--d:#3a3326}
+.response{position:relative}.spark{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:var(--c,var(--gold));box-shadow:0 0 8px var(--c,var(--gold));animation:pop 1.1s ease-out forwards;pointer-events:none}
+@keyframes pop{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+@media(max-width:560px){header{margin:0 -20px;padding:12px 20px}.picker{grid-template-columns:repeat(2,1fr)}}
+#program>div:first-child{position:sticky;top:110px;align-self:start}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before,.tl:after{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:1px;background:#ffffff26}
+.tl:after{background:linear-gradient(var(--gold),#d8bd8f55);transform-origin:top;transform:scaleY(var(--p,0))}
+.tl li{position:relative;display:grid;grid-template-columns:48px 1fr;gap:24px;padding-bottom:52px}.tl li:last-child{padding-bottom:0}
+.node{position:relative;z-index:1;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--ink);border:1px solid #ffffff30;transition:border-color .5s,box-shadow .5s,background .5s}
+.node svg{width:22px;height:25px;fill:none;stroke:#ffffff55;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.tl strong{display:block;margin:7px 0 4px;font:500 30px/1.15 var(--serif);transition:color .5s}.tl p{margin:0;font-size:16px}
+.tl li.on .node{border-color:var(--c);background:linear-gradient(to top,var(--d),var(--ink));box-shadow:0 0 24px -4px var(--c)}.tl li.on svg{stroke:var(--c)}.tl li.on strong{color:var(--c)}
+.gift-lab{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;margin-top:44px;align-items:start}
+.gift-card{padding:56px 26px 28px;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);border-radius:220px 220px 16px 16px;background:linear-gradient(to bottom,var(--d),var(--panel) 72%);transition:border-color .5s}
+.gifts-art{display:block;width:100%;max-width:400px;margin:0 auto 18px;overflow:visible}
+.gifts-art .body{fill:var(--c)}.gifts-art .lid{fill:var(--c);filter:brightness(1.2)}.gifts-art .rb{fill:var(--gold)}.gifts-art .body,.gifts-art .lid{transition:fill .5s}
+.gifts-art .g1,.gifts-art .g2,.gifts-art .g3{animation:hover 5s ease-in-out infinite}.gifts-art .g2{animation-delay:-1.6s}.gifts-art .g3{animation-delay:-3.2s}
+.gifts-art .tw{animation:twinkle 3.5s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-7px)}}@keyframes twinkle{50%{opacity:.25}}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tabs button{display:flex;align-items:center;gap:7px;padding:8px 15px 8px 11px;border:1px solid #ffffff30;border-radius:30px;background:transparent;color:var(--text);font:inherit;font-size:14px;cursor:pointer;transition:background .3s,border-color .3s}
+.tabs svg{width:16px;height:18px;fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-pressed=true]{border-color:var(--c);background:var(--d)}
+.gchips{display:flex;justify-content:center;gap:8px;margin:18px 0 10px}.gchips i{width:30px;height:30px;border-radius:50%;background:var(--k);border:1px solid #ffffff30}
+.g-note{text-align:center;font-size:15px;margin:0 auto}.g-note b{color:var(--c);font-weight:500}
+.perks{list-style:none;margin:0;padding:0}.perks li{display:grid;grid-template-columns:40px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line)}.perks li:last-child{border-bottom:1px solid var(--line)}
+.perks svg{width:38px;height:38px;fill:none;stroke:var(--gold);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}.perks h3{color:var(--gold);margin:0 0 4px}.perks p{margin:0;font-size:16px}
+@media(max-width:860px){#program>div:first-child{position:static}.gift-lab{grid-template-columns:1fr;gap:36px}}
+@media(max-width:560px){.gift-card{padding:44px 16px 22px;border-radius:150px 150px 14px 14px}.tl li{gap:18px}.tl strong{font-size:26px}}
+@media(max-width:860px){.panels{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:30px}.rules li{grid-template-columns:1fr;gap:6px}}
+@media(max-width:560px){.wrap{padding:0 20px}nav{display:none}.hero{padding-top:44px}.arches{gap:8px}.arch{padding:0 4px 16px}.facts>div{flex-basis:100%}section{padding:56px 0}.panels{grid-template-columns:1fr}.panel{border-radius:110px 110px 10px 10px}.rsvp-form{padding:20px}}
+@media(prefers-reduced-motion:reduce){.fx,.spark,.spot{display:none}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-fire" viewBox="0 0 120 140"><path d="M61 9 C88 44 40 42 87 74 C111 109 79 134 58 130 C16 130 10 90 36 63 C32 90 57 88 50 62 C40 40 71 34 61 9Z"/><path d="M60 75 C94 113 66 136 47 119 C34 102 57 93 60 75Z"/></symbol>
+<symbol id="i-water" viewBox="0 0 120 140"><path d="M60 10 C48 38 20 65 20 88 A40 40 0 0 0 100 88 C100 65 72 38 60 10Z"/><path d="M29 88 Q45 72 60 88 T91 88 M33 102 Q47 90 61 102 T87 102"/></symbol>
+<symbol id="i-earth" viewBox="0 0 120 140"><path d="M60 16 L108 116 H12 Z M36 75 H84 M60 16 V116"/><path d="M60 108 C22 87 29 58 60 69 C91 45 108 83 60 108Z"/></symbol>
+<symbol id="i-air" viewBox="0 0 120 140"><path d="M60 16 L108 116 H12 Z M36 75 H84"/><path d="M16 61 H84 C111 61 103 34 89 41 M10 85 H92 C113 85 112 112 96 109 M28 97 H64"/></symbol>
+</defs></svg>
+
+<div class="spot" aria-hidden="true"></div>
+<div class="wrap"><header><b>Four Elements</b><nav aria-label="Навігація"><a href="#elements">Стихії</a><a href="#program">Програма</a><a href="#gifts">Подарунки</a><a href="#rsvp">RSVP</a></nav></header>
+
+<main>
+<div class="hero">
+<div class="orbit" aria-hidden="true"><b class="core"></b>
+<div class="ring fire sat" style="--sz:100%;--sp:30s"><span><svg viewBox="0 0 120 140"><use href="#i-fire"/></svg></span></div>
+<div class="ring water" style="--sz:76%;--sp:21s;--dir:reverse;--rdir:normal"><span><svg viewBox="0 0 120 140"><use href="#i-water"/></svg></span></div>
+<div class="ring earth sat" style="--sz:53%;--sp:14s"><span><svg viewBox="0 0 120 140"><use href="#i-earth"/></svg></span></div>
+<div class="ring air" style="--sz:32%;--sp:9s;--dir:reverse;--rdir:normal"><span><svg viewBox="0 0 120 140"><use href="#i-air"/></svg></span></div></div>
+<div class="eyebrow">Запрошення на святковий корпоратив</div>
+<h1>Four<span>Elements</span></h1>
+<div class="eyebrow">4 стихії · 1 команда</div>
+<p style="margin-top:22px">Різні за характером. Єдині в енергії.<br>Цього вечора всі стихії зустрінуться за одним столом.</p>
+<dl class="facts">
+<div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="21" rx="3"/><path d="M4 13h24M10 4v6M22 4v6M10 19h4M18 19h4M10 23h4"/></svg><div><dt>Коли</dt><dd>19 грудня 2026, субота</dd></div></div>
+<div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l5.5 3.5"/></svg><div><dt>Час</dt><dd>16:00–17:00</dd></div></div>
+<div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C9 21 5 16.5 5 12a11 11 0 0 1 22 0c0 4.500-4 9-11 17z"/><circle cx="16" cy="12" r="4"/></svg><div><dt>Локація</dt><dd>Passage Gartenberg<br><span class="nw">Івано-Франківськ</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Passage+Gartenberg+Ivano-Frankivsk" target="_blank" rel="noopener">Відкрити на карті ↗</a></dd></div></div>
+</dl>
+<p class="eyebrow count-title">До нашої зустрічі</p>
+<div class="count" role="timer" aria-label="Час до початку корпоративу"><div><strong id="cd-d">00</strong><small>днів</small></div><div><strong id="cd-h">00</strong><small>годин</small></div><div><strong id="cd-m">00</strong><small>хвилин</small></div><div><strong id="cd-s">00</strong><small>секунд</small></div></div>
+<p id="count-label" hidden></p>
+<div class="cta"><a class="btn solid" href="#rsvp">Підтвердити участь</a><a class="btn" href="#elements">Знайти свою стихію</a></div>
+<div class="arches" aria-hidden="true">
+<div class="arch fire" style="--i:0"><svg viewBox="0 0 120 140"><use href="#i-fire"/></svg><span>Вогонь</span></div>
+<div class="arch water" style="--i:1"><svg viewBox="0 0 120 140"><use href="#i-water"/></svg><span>Вода</span></div>
+<div class="arch earth" style="--i:2"><svg viewBox="0 0 120 140"><use href="#i-earth"/></svg><span>Земля</span></div>
+<div class="arch air" style="--i:3"><svg viewBox="0 0 120 140"><use href="#i-air"/></svg><span>Повітря</span></div>
+</div>
+</div>
+
+<section id="elements">
+<h2>Чотири сили — одна історія</h2>
+<p>Різні за характером, єдині в енергії. Знайди свою стихію за знаком зодіаку: саме вона визначає палітру твого образу та подарунків. Без жеребкування.</p>
+<p>Дрескод: smart casual у кольорах твоєї стихії. Можна обрати повний образ у відповідній палітрі або додати кольоровий акцент. Ідеї нижче — для натхнення, а не обов’язкові покупки.</p>
+<div class="panels">
+<article class="panel fire"><h3>Вогонь</h3><p>Енергія, сміливість, натхнення.</p><div class="signs"><span data-z="aries">Овен</span><span data-z="leo">Лев</span><span data-z="sagittarius">Стрілець</span></div><div class="chips" style="--k:0"><i style="--k:#8f2f2a"></i><i style="--k:#b4553c"></i><i style="--k:#5a372c"></i><i style="--k:#d4a36a"></i></div><p class="names">Бордовий, теракотовий, шоколадний, золото.</p><h4>Ідеї образів</h4><ul><li>Сатинова сукня, золоті сережки та темне взуття.</li><li>Бордова сорочка або джемпер, темні штани, коньячний ремінь.</li></ul></article>
+<article class="panel water"><h3>Вода</h3><p>Гнучкість, спокій, глибина.</p><div class="signs"><span data-z="cancer">Рак</span><span data-z="scorpio">Скорпіон</span><span data-z="pisces">Риби</span></div><div class="chips"><i style="--k:#1f4a69"></i><i style="--k:#2f8a9a"></i><i style="--k:#315a78"></i><i style="--k:#c3cdd2"></i></div><p class="names">Глибокий синій, бірюза, срібло.</p><h4>Ідеї образів</h4><ul><li>Синя сатинова спідниця, срібні прикраси, м’який трикотаж.</li><li>Темно-синій піджак або сорочка, сірі штани.</li></ul></article>
+<article class="panel earth"><h3>Земля</h3><p>Опора, довіра, стабільність.</p><div class="signs"><span data-z="taurus">Телець</span><span data-z="virgo">Діва</span><span data-z="capricorn">Козоріг</span></div><div class="chips"><i style="--k:#65734e"></i><i style="--k:#7d8a55"></i><i style="--k:#5b4332"></i><i style="--k:#d2c3a3"></i></div><p class="names">Оливковий, моховий, кавовий, пісочний.</p><h4>Ідеї образів</h4><ul><li>Оливкова сукня або костюм, природні фактури, шкіряні аксесуари.</li><li>Хакі-сорочка, бежеві штани, коричневий светр.</li></ul></article>
+<article class="panel air"><h3>Повітря</h3><p>Свобода, ідеї, легкість.</p><div class="signs"><span data-z="gemini">Близнюки</span><span data-z="libra">Терези</span><span data-z="aquarius">Водолій</span></div><div class="chips"><i style="--k:#f1ece0"></i><i style="--k:#e4dccb"></i><i style="--k:#b7b8ba"></i><i style="--k:#a9c4d6"></i></div><p class="names">Молочний, перлинний, світло-сірий, небесний.</p><h4>Ідеї образів</h4><ul><li>Молочна блуза, широкі штани, перлинні прикраси.</li><li>Світлий светр або сорочка, сірі чи бежеві штани.</li></ul></article>
+</div></section>
+
+<section id="program" class="split"><div><h2>Вечір у нашій стихії</h2><p>Без робочих завдань і дедлайнів. Лише ми, смачна їжа та час для спілкування.</p></div><ol class="tl"><li class="air"><i class="node"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-air"/></svg></i><div><strong>Зустріч команди</strong><p>Зустрічаємося о 16:00–17:00.</p></div></li><li class="fire"><i class="node"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-fire"/></svg></i><div><strong>Смакуємо разом</strong><p>Обираємо страви за власним смаком: суші або щось інше.</p></div></li><li class="water"><i class="node"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-water"/></svg></i><div><strong>Моменти року</strong><p>Згадуємо те, що об’єднало нас.</p></div></li><li class="earth"><i class="node"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-earth"/></svg></i><div><strong>Святкова атмосфера</strong><p>Спільні фото, розмови та гарний настрій.</p></div></li></ol></section>
+
+<section id="gifts"><h2>Подарунок зі стихією</h2><p>Нехай подарунок стане маленьким продовженням твоєї стихії та святкового настрою.</p>
+<div class="gift-lab"><div class="gift-card fire" id="gift-card"><svg class="gifts-art" viewBox="0 0 360 220" role="img" aria-label="Подарунки в кольорі обраної стихії">
+<ellipse cx="180" cy="196" rx="150" ry="9" fill="#000" opacity=".28"/>
+<g class="g2"><rect class="body" x="28" y="122" width="84" height="68" rx="3"/><rect class="lid" x="22" y="106" width="96" height="18" rx="3"/><rect class="rb" x="63" y="106" width="14" height="84"/><path class="rb" d="M70 106C52 80 34 88 46 100C52 106 64 106 70 106Z M70 106C88 80 106 88 94 100C88 106 76 106 70 106Z"/></g>
+<g class="g1"><rect class="body" x="120" y="82" width="120" height="108" rx="3"/><rect class="lid" x="112" y="62" width="136" height="24" rx="3"/><rect class="rb" x="170" y="62" width="20" height="128"/><path class="rb" d="M180 62C150 22 120 34 140 56C150 66 172 64 180 62Z M180 62C210 22 240 34 220 56C210 66 188 64 180 62Z"/></g>
+<g class="g3"><rect class="body" x="262" y="144" width="64" height="46" rx="3"/><rect class="lid" x="256" y="130" width="76" height="14" rx="3"/><rect class="rb" x="288" y="130" width="10" height="60"/><path class="rb" d="M293 130C281 112 268 118 276 126C281 130 289 130 293 130Z M293 130C305 112 318 118 310 126C305 130 297 130 293 130Z"/></g>
+<g class="tw" fill="var(--c)"><path transform="translate(64 52)" d="M0-9Q0 0 9 0Q0 0 0 9Q0 0-9 0Q0 0 0-9Z"/><path transform="translate(300 74) scale(.8)" d="M0-9Q0 0 9 0Q0 0 0 9Q0 0-9 0Q0 0 0-9Z"/><path transform="translate(236 24) scale(.6)" d="M0-9Q0 0 9 0Q0 0 0 9Q0 0-9 0Q0 0 0-9Z"/></g></svg><div class="tabs" role="group" aria-label="Обери свою стихію"><button type="button" class="fire" data-k="fire" aria-pressed="true"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-fire"/></svg>Вогонь</button><button type="button" class="water" data-k="water" aria-pressed="false"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-water"/></svg>Вода</button><button type="button" class="earth" data-k="earth" aria-pressed="false"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-earth"/></svg>Земля</button><button type="button" class="air" data-k="air" aria-pressed="false"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-air"/></svg>Повітря</button></div><div class="gchips" id="g-chips" aria-hidden="true"></div><p class="g-note"><b id="g-name"></b> <span id="g-text"></span></p></div>
+<div><ul class="perks"><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15h22v13H5zM3 10h26v5H3zM16 10v18M16 10c-4-6-9-5-7-1M16 10c4-6 9-5 7-1"/></svg><div><h3>Подарунок кожному</h3><p>Кожен учасник готує по одному невеликому символічному подарунку для кожного іншого учасника команди.</p></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="15" r="8"/><circle cx="20" cy="15" r="8"/></svg><div><h3>Твоя стихія</h3><p>Усі подарунки, які ти готуєш, мають бути в кольорі твоєї власної стихії за знаком зодіаку, а не стихії отримувача.</p></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C6 20 3 15 3 10a6.500 6.500 0 0 1 13-2 6.500 6.500 0 0 1 13 2c0 5-3 10-13 18z"/></svg><div><h3>Символічність і увага</h3><p>Головне — увага, а не вартість. За бажанням додай святкове пакування, зберігаючи колір своєї стихії.</p></div></li></ul><p class="note">Кожен дарує і кожен отримує. Подарунки — символічні, без установленого бюджету.</p></div></div></section>
+
+<section id="rsvp" class="split"><div><h2>Твоя стихія — з нами?</h2><p>Підтвердь, чи зможеш приєднатися 19 грудня. Будемо раді зустрічі!</p><p class="note">Твоя відповідь надійде організатору через Telegram-бота. Відкривати Telegram не потрібно.</p></div>
+<div><form class="rsvp-form" id="rsvp-form"><label>Ім’я та прізвище *<input name="name" autocomplete="name" required maxlength="100" placeholder="Твоє ім’я"></label><fieldset><legend>Чи будеш на корпоративі? *</legend><label><input type="radio" name="attendance" value="Так, буду!" required>Так, буду!</label><label><input type="radio" name="attendance" value="Ще не знаю">Ще не знаю</label><label><input type="radio" name="attendance" value="Не зможу">Не зможу</label></fieldset><fieldset class="picker"><legend>Твоя стихія за знаком зодіаку (необов’язково)</legend><label class="tile fire"><input type="radio" name="element" value="Вогонь"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-fire"/></svg>Вогонь</label><label class="tile water"><input type="radio" name="element" value="Вода"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-water"/></svg>Вода</label><label class="tile earth"><input type="radio" name="element" value="Земля"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-earth"/></svg>Земля</label><label class="tile air"><input type="radio" name="element" value="Повітря"><svg viewBox="0 0 120 140" aria-hidden="true"><use href="#i-air"/></svg>Повітря</label><label class="tile none"><input type="radio" name="element" value="Ще не визначив(-ла)" checked>Ще не визначив(-ла)</label></fieldset><label>Побажання або коментар<textarea name="comment" rows="3" maxlength="500" placeholder="Наприклад, побажання щодо меню"></textarea></label><button class="btn solid" type="submit">Надіслати</button></form>
+<div class="response" id="response" hidden role="status" aria-live="polite"><h3 id="response-title"></h3><p id="save-status"></p></div></div></section>
+
+<section class="closing"><h2>Різні стихії — спільна енергія</h2><p>19 грудня, 16:00–17:00, Passage Gartenberg</p><a class="btn" download="four-elements.ics" id="calendar" href="#">Додати дату в календар</a></section>
+</main>
+<footer>Four Elements © 2026. З теплом до кожного.</footer></div>
+
+<script>const Z={aries:[[[4,28],[14,22],[26,17],[35,19]],[[0,1],[1,2],[2,3]]],leo:[[[6,20],[8,11],[14,6],[21,8],[22,15],[15,19],[35,24],[28,31]],[[0,1],[1,2],[2,3],[3,4],[4,5],[4,6],[6,7],[5,7]]],sagittarius:[[[8,24],[13,15],[21,17],[26,25],[18,32],[12,29],[32,10]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[2,6]]],cancer:[[[20,6],[20,17],[9,29],[31,27]],[[0,1],[1,2],[1,3]]],scorpio:[[[6,8],[10,15],[14,21],[20,25],[27,28],[34,25],[36,18],[31,14]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]],pisces:[[[4,10],[12,8],[20,18],[30,28],[37,22],[34,10],[26,14]],[[0,1],[1,2],[2,3],[3,4],[2,6],[6,5]]],taurus:[[[6,8],[14,16],[22,20],[30,14],[37,6],[18,33]],[[0,1],[1,2],[2,3],[3,4],[2,5]]],virgo:[[[8,8],[14,14],[22,16],[30,11],[24,25],[16,31],[29,33]],[[0,1],[1,2],[2,3],[2,4],[4,5],[4,6]]],capricorn:[[[4,10],[14,8],[24,16],[34,22],[26,32],[14,26],[8,18]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]],gemini:[[[10,6],[12,17],[14,30],[28,8],[26,19],[24,31]],[[0,1],[1,2],[3,4],[4,5],[1,4],[0,3]]],libra:[[[20,6],[8,17],[32,17],[10,31],[30,31]],[[0,1],[0,2],[1,3],[2,4],[3,4]]],aquarius:[[[4,12],[11,8],[18,14],[25,9],[32,15],[38,11],[6,28],[13,24],[20,30],[27,25],[34,31]],[[0,1],[1,2],[2,3],[3,4],[4,5],[6,7],[7,8],[8,9],[9,10]]]};
+document.querySelectorAll('[data-z]').forEach(e=>{const[p,l]=Z[e.dataset.z];e.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 42 40" aria-hidden="true"><g stroke="currentColor" stroke-width=".9" opacity=".55">'+l.map(([a,b])=>`<line x1="${p[a][0]}" y1="${p[a][1]}" x2="${p[b][0]}" y2="${p[b][1]}"/>`).join('')+'</g>'+p.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.5:2.2}" fill="currentColor"/>`).join('')+'</svg>');});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.arch').forEach(a=>{const air=a.classList.contains('air'),r=Math.random;for(let k=0;k<(air?7:12);k++){const f=document.createElement('i');f.className='fx';f.style.cssText=`--x:${5+r()*85}%;--b:${air?10+r()*60:r()*25}%;--s:${3+r()*5}px;--w:${30+r()*50}px;--t:${3+r()*4}s;--dl:${-r()*6}s;--dx:${(r()-.5)*50}px`;a.appendChild(f);}});
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Four Elements//Invitation//UK','BEGIN:VEVENT','UID:four-elements-20261219@invitation','DTSTAMP:20261209T120000Z','DTSTART:20261219T140000Z','DTEND:20261219T150000Z','SUMMARY:FOUR ELEMENTS — корпоратив','LOCATION:Passage Gartenberg','DESCRIPTION:Початок зустрічі о 16:00–17:00.','END:VEVENT','END:VCALENDAR'].join('\r\n');document.getElementById('calendar').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+const form=document.getElementById('rsvp-form');
+const response=document.getElementById('response');
+const submit=form.querySelector('button[type="submit"]');
+function showStatus(title,message){document.getElementById('response-title').textContent=title;document.getElementById('save-status').textContent=message;response.hidden=false;}
+// Temporary event bot: this token is PUBLIC when hosted. Revoke after use.
+const BOT_TOKEN='9041827203:AAE026-zQG9GyzcSxI3urJ6OPgaIsdXZnhA';
+const CHAT_ID='440655987';
+const RSVP_ENDPOINT=`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+form.addEventListener('submit',async e=>{
+ e.preventDefault(); if(submit.disabled)return;
+ const data=Object.fromEntries(new FormData(form));data.name=data.name.trim();
+ if(!data.name){form.elements.name.focus();showStatus('Перевір ім’я','Введи своє ім’я та прізвище.');return;}
+ submit.disabled=true;submit.textContent='Надсилаємо…';response.hidden=true;
+ try{
+  const text=['FOUR ELEMENTS · 19 грудня 2026','Ім’я: '+data.name,'Участь: '+data.attendance,'Стихія: '+data.element,'Коментар: '+(data.comment.trim()||'—')].join('\n');
+  const res=await fetch(RSVP_ENDPOINT,{method:'POST',body:new URLSearchParams({chat_id:CHAT_ID,text}),signal:AbortSignal.timeout(18000)});
+  const result=await res.json();if(!res.ok||result.ok!==true)throw new Error(res.status===429?'Забагато спроб. Спробуй через хвилину.':'');
+  form.reset();showStatus('Відповідь надіслано!','Дякуємо! Організатор отримав твоє підтвердження в Telegram.');burst(data.element);
+ }catch(err){showStatus('Не вдалося підтвердити надсилання',err.message==='Забагато спроб. Спробуй через хвилину.'?err.message:'Дані залишилися у формі. Перевір з’єднання або звернися до організатора.');}
+ finally{submit.disabled=false;submit.textContent='Надіслати';}
+});
+function updateCountdown(){const left=Math.max(0,Math.ceil((Date.parse('2026-12-19T16:00:00+02:00')-Date.now())/1000));const v=[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60];['d','h','m','s'].forEach((k,i)=>{const e=document.getElementById('cd-'+k),t=String(v[i]).padStart(2,'0');if(e.textContent!==t){e.textContent=t;e.classList.remove('tk');void e.offsetWidth;e.classList.add('tk');}});if(!left){const l=document.getElementById('count-label');l.textContent='Час нашої зустрічі настав!';l.hidden=false;}}updateCountdown();setInterval(updateCountdown,1000);
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,els=['fire','water','earth','air'];
+const mood=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.dataset.el=els.find(c=>e.target.classList.contains(c))||''}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.hero,.panel,#program,#gifts,#rsvp,.closing').forEach(n=>mood.observe(n));
+const links=[...document.querySelectorAll('nav a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -50% 0px'});
+['elements','program','gifts','rsvp'].forEach(id=>spy.observe(document.getElementById(id)));
+if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const r=document.documentElement.style;r.setProperty('--mx',e.clientX+'px');r.setProperty('--my',e.clientY+'px');});
+function burst(name){if(calm)return;const c={'Вогонь':'fire','Вода':'water','Земля':'earth','Повітря':'air'}[name];response.classList.remove(...els);if(c)response.classList.add(c);for(let i=0;i<28;i++){const q=document.createElement('i'),a=Math.random()*6.283,d=70+Math.random()*130;q.className='spark';q.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;animation-delay:${Math.random()*.15}s`;response.appendChild(q);setTimeout(()=>q.remove(),1500);}}
+
+const tl=document.querySelector('.tl'),stp=[...tl.children];
+function tlUpdate(){const h=innerHeight*.62,r=tl.getBoundingClientRect();tl.style.setProperty('--p',Math.min(1,Math.max(0,(h-r.top)/r.height)));stp.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<h));}
+addEventListener('scroll',tlUpdate,{passive:true});addEventListener('resize',tlUpdate);tlUpdate();
+const G={fire:['Вогонь','Бордовий, теракотовий, шоколадний, золото.',['#8f2f2a','#b4553c','#5a372c','#d4a36a']],water:['Вода','Глибокий синій, бірюза, срібло.',['#1f4a69','#2f8a9a','#315a78','#c3cdd2']],earth:['Земля','Оливковий, моховий, кавовий, пісочний.',['#65734e','#7d8a55','#5b4332','#d2c3a3']],air:['Повітря','Молочний, перлинний, світло-сірий, небесний.',['#f1ece0','#e4dccb','#b7b8ba','#a9c4d6']]};
+const gcard=document.getElementById('gift-card'),gbtn=[...document.querySelectorAll('.tabs button')];
+gbtn.forEach(b=>b.addEventListener('click',()=>{const[n,t,c]=G[b.dataset.k];gcard.classList.remove(...els);gcard.classList.add(b.dataset.k);gbtn.forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('g-name').textContent='Подарунки в стихії «'+n+'»:';document.getElementById('g-text').textContent=t;document.getElementById('g-chips').innerHTML=c.map(k=>`<i style="--k:${k}"></i>`).join('');}));
+gbtn[0].click();
+</script></body></html>
