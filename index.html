@@ -243,8 +243,8 @@ const response=document.getElementById('response');
 const submit=form.querySelector('button[type="submit"]');
 function showStatus(title,message){document.getElementById('response-title').textContent=title;document.getElementById('save-status').textContent=message;response.hidden=false;}
 // Temporary event bot: this token is PUBLIC when hosted. Revoke after use.
-const BOT_TOKEN='9041827203:AAE026-zQG9GyzcSxI3urJ6OPgaIsdXZnhA';
-const CHAT_ID='440655987';
+const BOT_TOKEN='';
+const CHAT_ID='';
 const RSVP_ENDPOINT=`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
 form.addEventListener('submit',async e=>{
  e.preventDefault(); if(submit.disabled)return;
